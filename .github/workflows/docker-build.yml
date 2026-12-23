@@ -29,7 +29,7 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -63,6 +63,9 @@ jobs:
           echo "=== 构建并推送: ${TARGET}:${IMAGE_TAG} ==="
           docker buildx build \
             --platform linux/amd64 \
+            --provenance=false \
+            --sbom=false \
+            --progress=plain \
             "${TAGS[@]}" \
             --push \
             .
